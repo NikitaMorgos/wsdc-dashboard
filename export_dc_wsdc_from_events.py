@@ -39,6 +39,7 @@ DEFAULT_EVENTS: List[tuple[str, int]] = [
     ("Swing_and_Snow_2025", 300047750),
     ("Swing_and_Snow_2026", 300804490),
     ("Moscow_Westie_Fest_Gala_2025", 300632160),
+    ("Moscow_Westie_Fest_Gala_2026", 301399041),
     ("Sea_Dance_Fest_2025", 300698151),
     ("Sea_Dance_Fest_2026", 301439540),
     ("Americano_Dance_Camp_2025", 300139570),
