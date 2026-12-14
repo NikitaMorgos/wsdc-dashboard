@@ -35,7 +35,7 @@ THRESHOLDS: Dict[str, Optional[int]] = {
     "Newcomer":     10,
     "Novice":       16,
     "Intermediate": 30,
-    "Advanced":     45,
+    "Advanced":     60,
     "All-Stars":    None,
     "Sophisticated": None,
     "Masters":      None,
@@ -582,7 +582,7 @@ def build_rating_dashboard(div_rows: List[Dict]) -> str:
   <h1>🏅 Рейтинг танцоров по дивизионам</h1>
   <p>WSDC Points Registry · {today_str()}</p>
   <p style="max-width:720px;margin:10px auto 0;color:var(--muted);font-size:.9rem;line-height:1.45">
-    По основной лестнице (Newcomer → All-Stars) — <strong>одна</strong> строка на танцора: текущий дивизион с учётом порогов WSDC (Novice 16 → Intermediate и т.д.).
+    По основной лестнице (Newcomer → All-Stars) — <strong>одна</strong> строка на танцора: текущий дивизион с учётом порогов WSDC (Novice {THRESHOLDS["Novice"]} → Intermediate, Advanced {THRESHOLDS["Advanced"]} → All-Stars).
     <strong>Sophisticated</strong> и <strong>Masters</strong> — дополнительно, отдельные вкладки. Участники с <strong>0</strong> очков — по конкурсам DC, если дивизион конкурса не ниже текущего в реестре.
   </p>
   <div class="meta">{RULES_SOURCE} · Источник: danceConvention + points.worldsdc.com</div>
@@ -847,6 +847,11 @@ function renderAll() {{
 # ──────────────────────────────────────────────────────────────────────────────
 def build_time_dashboard(div_rows: List[Dict], placements: List[Dict]) -> str:
     time_data = compute_time_to_threshold(placements)
+    thresholds_label = " · ".join(
+        f"{division} {points}pts"
+        for division, points in THRESHOLDS.items()
+        if points is not None
+    )
 
     # Обогащаем имена из div_rows
     names: Dict[str, str] = {}
@@ -900,7 +905,7 @@ def build_time_dashboard(div_rows: List[Dict], placements: List[Dict]) -> str:
 <div class="page-header">
   <h1>⏱ Время прохождения дивизиона</h1>
   <p>От первого очка до достижения порога перехода · {today_str()}</p>
-  <div class="meta">{RULES_SOURCE} · Newcomer 10pts · Novice 16pts · Intermediate 30pts · Advanced 45pts</div>
+  <div class="meta">{RULES_SOURCE} · {thresholds_label}</div>
 </div>
 
 <div class="card mb32">
